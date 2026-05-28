@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kookie & Doogie 🍪</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fdf6ec;
+    --blush: #f7d9d0;
+    --rose: #e08a8a;
+    --deep-rose: #c25b6e;
+    --cocoa: #5b3a35;
+    --gold: #e0a96d;
+    --ink: #4a322e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    min-height: 100vh;
+    font-family: 'Fraunces', Georgia, serif;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 20% 15%, rgba(247,217,208,0.55), transparent 45%),
+      radial-gradient(circle at 85% 80%, rgba(224,169,109,0.35), transparent 50%),
+      var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1.25rem;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* subtle grain/paper texture */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* floating cookies + hearts in the background */
+  .floaty {
+    position: fixed;
+    font-size: 1.6rem;
+    opacity: 0.5;
+    animation: drift 14s ease-in-out infinite;
+    pointer-events: none;
+    user-select: none;
+  }
+  .floaty:nth-child(1){ top:12%; left:8%;  animation-delay:0s;   }
+  .floaty:nth-child(2){ top:70%; left:12%; animation-delay:3s;   font-size:1.2rem;}
+  .floaty:nth-child(3){ top:25%; right:9%; animation-delay:1.5s; }
+  .floaty:nth-child(4){ top:78%; right:14%;animation-delay:4.5s; font-size:1.3rem;}
+  .floaty:nth-child(5){ top:45%; left:4%;  animation-delay:2.2s; font-size:1.1rem;}
+  .floaty:nth-child(6){ top:8%;  right:30%;animation-delay:5.5s; font-size:1.1rem;}
+  @keyframes drift {
+    0%,100% { transform: translateY(0) rotate(-6deg); }
+    50%     { transform: translateY(-22px) rotate(8deg); }
+  }
+
+  .card {
+    width: 100%;
+    max-width: 440px;
+    background: rgba(255,255,255,0.72);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(224,138,138,0.25);
+    border-radius: 28px;
+    padding: 2.75rem 2rem 2.25rem;
+    box-shadow:
+      0 18px 50px -12px rgba(91,58,53,0.28),
+      0 2px 0 rgba(255,255,255,0.6) inset;
+    position: relative;
+    z-index: 2;
+    animation: cardIn 0.9s cubic-bezier(.2,.8,.2,1) both;
+  }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(28px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .tag {
+    font-family: 'Caveat', cursive;
+    font-size: 1.35rem;
+    color: var(--rose);
+    text-align: center;
+    transform: rotate(-3deg);
+    margin-bottom: 0.25rem;
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: clamp(2.1rem, 8vw, 2.8rem);
+    text-align: center;
+    line-height: 1.05;
+    color: var(--cocoa);
+    letter-spacing: -0.5px;
+  }
+  h1 .amp {
+    font-style: italic;
+    color: var(--deep-rose);
+    font-weight: 500;
+  }
+
+  .subtitle {
+    font-family: 'Caveat', cursive;
+    text-align: center;
+    font-size: 1.5rem;
+    color: var(--gold);
+    margin: 0.5rem 0 1.75rem;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--rose);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+  }
+  .divider::before, .divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--blush), transparent);
+  }
+
+  .links { display: flex; flex-direction: column; gap: 0.85rem; }
+
+  a.link {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    text-decoration: none;
+    background: #fff;
+    color: var(--ink);
+    padding: 0.95rem 1.1rem;
+    border-radius: 16px;
+    border: 1px solid rgba(224,138,138,0.18);
+    box-shadow: 0 4px 14px -6px rgba(91,58,53,0.25);
+    transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    opacity: 0;
+    animation: linkIn 0.6s ease forwards;
+  }
+  @keyframes linkIn {
+    from { opacity: 0; transform: translateX(-14px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  a.link:nth-child(1){ animation-delay:.45s; }
+  a.link:nth-child(2){ animation-delay:.55s; }
+  a.link:nth-child(3){ animation-delay:.65s; }
+  a.link:nth-child(4){ animation-delay:.75s; }
+  a.link:nth-child(5){ animation-delay:.85s; }
+  a.link:nth-child(6){ animation-delay:.95s; }
+
+  a.link:hover {
+    transform: translateY(-3px) scale(1.015);
+    box-shadow: 0 12px 24px -8px rgba(194,91,110,0.4);
+    background: var(--cream);
+  }
+
+  .emoji {
+    font-size: 1.45rem;
+    flex-shrink: 0;
+    width: 2.4rem;
+    height: 2.4rem;
+    display: grid;
+    place-items: center;
+    background: var(--blush);
+    border-radius: 12px;
+  }
+
+  .link-text { display: flex; flex-direction: column; line-height: 1.2; }
+  .link-title { font-weight: 600; font-size: 1.05rem; color: var(--cocoa); }
+  .link-sub {
+    font-family: 'Caveat', cursive;
+    font-size: 1.05rem;
+    color: var(--rose);
+  }
+  .arrow { margin-left: auto; color: var(--rose); transition: transform .18s ease; }
+  a.link:hover .arrow { transform: translateX(4px); }
+
+  footer {
+    text-align: center;
+    margin-top: 1.9rem;
+    font-family: 'Caveat', cursive;
+    font-size: 1.3rem;
+    color: var(--deep-rose);
+  }
+  footer .beat { display: inline-block; animation: beat 1.4s ease-in-out infinite; }
+  @keyframes beat {
+    0%,100%{ transform: scale(1); }
+    25%   { transform: scale(1.25); }
+    40%   { transform: scale(1); }
+  }
+</style>
+</head>
+<body>
+  <span class="floaty">🍪</span>
+  <span class="floaty">💛</span>
+  <span class="floaty">🐶</span>
+  <span class="floaty">🍪</span>
+  <span class="floaty">💕</span>
+  <span class="floaty">✨</span>
+
+  <main class="card">
+    <p class="tag">a little corner of the internet for…</p>
+    <h1>Kookie <span class="amp">&amp;</span> Doogie</h1>
+    <p class="subtitle">everything i built for you 💗</p>
+
+    <div class="divider">made with love</div>
+
+    <nav class="links">
+      <a class="link" href="https://yellow-hoodie-lol.vercel.app/" target="_blank" rel="noopener">
+        <span class="emoji">🍪</span>
+        <span class="link-text">
+          <span class="link-title">Yellow Hoodie</span>
+          <span class="link-sub">the very first one 💛</span>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+
+      <a class="link" href="https://kookie-psi.vercel.app" target="_blank" rel="noopener">
+        <span class="emoji">🍪</span>
+        <span class="link-text">
+          <span class="link-title">Kookie</span>
+          <span class="link-sub">my favorite cookie</span>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+
+      <a class="link" href="https://kookieeee.vercel.app" target="_blank" rel="noopener">
+        <span class="emoji">🌸</span>
+        <span class="link-text">
+          <span class="link-title">Kookieeee</span>
+          <span class="link-sub">kooookieeee</span>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+
+      <a class="link" href="https://dookieversari.vercel.app" target="_blank" rel="noopener">
+        <span class="emoji">🎉</span>
+        <span class="link-text">
+          <span class="link-title">Dookieversari</span>
+          <span class="link-sub">our anniversary 💞</span>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+
+      <a class="link" href="https://dookie-inky.vercel.app" target="_blank" rel="noopener">
+        <span class="emoji">🐶</span>
+        <span class="link-text">
+          <span class="link-title">Dookie</span>
+          <span class="link-sub">just because</span>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+
+      <a class="link" href="https://dkookie.vercel.app" target="_blank" rel="noopener">
+        <span class="emoji">✨</span>
+        <span class="link-text">
+          <span class="link-title">Dkookie</span>
+          <span class="link-sub">a tiny surprise</span>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+
+      <a class="link" href="https://bhura-katappa.vercel.app" target="_blank" rel="noopener">
+        <span class="emoji">💫</span>
+        <span class="link-text">
+          <span class="link-title">Bhura Katappa</span>
+          <span class="link-sub">our little inside joke</span>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+    </nav>
+
+    <footer>for you, always <span class="beat">❤️</span></footer>
+  </main>
+</body>
+</html>
